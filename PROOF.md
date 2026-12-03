@@ -12,7 +12,9 @@ $$\operatorname{edgeDensity}(G) = \frac{|E(G)|}{n \cdot 2^{n-1}}.$$
 
 We prove that for every $n \ge 4$ and every $C_6$-free subgraph $G \le Q_n$,
 
-$$\operatorname{edgeDensity}(G) \le \frac{36{,}037{,}459}{100{,}663{,}296} + \frac{236{,}320{,}301}{2^{20}(n - 1)} + \frac{1{,}394{,}529}{2^{20}(n - 2)} + \frac{393{,}955}{2^{20}(n - 3)} \le \frac{179}{500} + \frac{228}{n - 3}.$$
+$$\operatorname{edgeDensity}(G) \le \frac{36{,}037{,}459}{100{,}663{,}296} + \frac{236{,}320{,}301}{2^{20}(n - 1)} + \frac{1{,}394{,}529}{2^{20}(n - 2)} + \frac{393{,}955}{2^{20}(n - 3)}.$$
+
+`Challenge.lean` states this inequality as the single Comparator-checked master theorem `HypercubeC6Turan.hypercube_c6_edge_density_exact`. Because $\frac{36{,}037{,}459}{100{,}663{,}296} < \frac{179}{500} = 0.358$, it immediately implies the single-tail bound $\frac{179}{500} + \frac{228}{n - 3}$, explicit finite-$n$ threshold bounds, and the asymptotic density bound $\pi_e(C_6) \le \frac{36{,}037{,}459}{100{,}663{,}296} < \frac{179}{500}$, all proved as corollaries in `HypercubeC6Turan/Main.lean`.
 
 The proof has five stages: an exact dirty-$Q_2$ zero-density bound, a bundled pure-kernel Kronecker SDP verifier, an integer flag-algebra certificate on $Q_4$, $\operatorname{Aut}(Q_4)$-invariant soundness with dirty-face slack, and oriented $Q_4$ averaging over $Q_n$.
 
@@ -94,8 +96,8 @@ Fix $n \ge 4$ and a $C_6$-free subgraph $G \le Q_n$. Summing `any_c6free_q4_psi_
 3. **$Q_2$-rooted Gram sum** (`sum_oriented4_q4Q2Score_ge`). Grouping by the shared oriented $2$-subcube $E_2$ and applying `KroneckerSDP.gram_quadForm_nonneg` bounds the sum from below by minus the diagonal correction with factor $D_2 = 393{,}955$, which scales as $\frac{D_2}{S^2 (n - 3)}$ after normalization.
 4. **Dirty-$Q_2$ term** (`sum_oriented4_dirtyQ2Count`). Each dirty oriented $2$-subcube lies in $6 (n - 2)^{\underline{2}}$ oriented $4$-subcubes. Substituting `dirtyOrientedQ2_density_le` bounds this term by $\frac{G_{\mathrm{dirty}}}{S^2 (n - 1)}$ after normalization.
 
-Dividing by $96 S^2 \cdot n(n-1)(n-2)(n-3) 2^{n-4} = D \cdot \left|\mathrm{OrientedSubcube}(4, n)\right|$ proves `hypercube_c6_edge_density_exact`:
+Dividing by $96 S^2 \cdot n(n-1)(n-2)(n-3) 2^{n-4} = D \cdot \left|\mathrm{OrientedSubcube}(4, n)\right|$ proves the Comparator-checked master theorem `hypercube_c6_edge_density_exact` in `HypercubeC6Turan/Averaging.lean`:
 
 $$\operatorname{edgeDensity}(G) \le \frac{36{,}037{,}459}{100{,}663{,}296} + \frac{236{,}320{,}301}{1{,}048{,}576 (n - 1)} + \frac{1{,}394{,}529}{1{,}048{,}576 (n - 2)} + \frac{393{,}955}{1{,}048{,}576 (n - 3)}.$$
 
-Finally, `Main.lean` bounds $(n - 1)^{-1}$ and $(n - 2)^{-1}$ above by $(n - 3)^{-1}$ and checks $\frac{236{,}320{,}301 + 1{,}394{,}529 + 393{,}955}{1{,}048{,}576} \le 228$ to prove `hypercube_c6_edge_density_le_exact_const`, `hypercube_c6_edge_density_le`, the finite-$n$ threshold bounds `hypercube_c6_edge_density_lt_baber` ($n \ge 29{,}347$), `hypercube_c6_edge_density_lt_prior_lean` ($n \ge 33{,}047$), and `hypercube_c6_edge_density_lt_strict` ($n \ge 24{,}000{,}000{,}000$), and the asymptotic bounds `hypercube_c6_eventually_lt`, `hypercube_c6_asymptotic_exact_bound`, and `hypercube_c6_asymptotic_bound`.
+Finally, `HypercubeC6Turan/Main.lean` derives eight immediate corollaries from `hypercube_c6_edge_density_exact`. Bounding $(n - 1)^{-1}$ and $(n - 2)^{-1}$ above by $(n - 3)^{-1}$ and checking $\frac{236{,}320{,}301 + 1{,}394{,}529 + 393{,}955}{1{,}048{,}576} \le 228$ yields `hypercube_c6_edge_density_le_exact_const`, `hypercube_c6_edge_density_le`, the finite-$n$ threshold bounds `hypercube_c6_edge_density_lt_baber` ($n \ge 29{,}347$), `hypercube_c6_edge_density_lt_prior_lean` ($n \ge 33{,}047$), and `hypercube_c6_edge_density_lt_strict` ($n \ge 24{,}000{,}000{,}000$), and the asymptotic bounds `hypercube_c6_eventually_lt`, `hypercube_c6_asymptotic_exact_bound`, and `hypercube_c6_asymptotic_bound`.

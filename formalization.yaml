@@ -3,19 +3,23 @@ version: v0.4
 project:
   name: Upper Bound on the Hypercube C6 Edge Turán Density
   description: >-
-    Standalone Lean 4.35.0 formalization proving finite-n and asymptotic upper bounds on the
-    edge Turán density of the 6-cycle C6 in the n-dimensional hypercube Qn. For every n >= 4
-    and every C6-free subgraph G <= Qn, edgeDensity G <= 36037459 / 100663296 +
-    236320301 / (1048576 * (n - 1)) + 1394529 / (1048576 * (n - 2)) +
-    393955 / (1048576 * (n - 3)) <= 179 / 500 + 228 / (n - 3). In particular,
-    edgeDensity G < 36577 / 100000 for all n >= 29347, edgeDensity G < 3649 / 10000 for all
-    n >= 33047, edgeDensity G < 179 / 500 for all n >= 24000000000, and the asymptotic C6 edge
-    Turán density satisfies pi_e(C6) <= 36037459 / 100663296 < 179 / 500 = 0.358. The proof
-    combines an exact dirty-Q2 zero-density pigeonhole lemma, a 4-cube flag-algebra integer
-    Kronecker SDP certificate checked by decide +kernel across 24 branch-and-bound shards,
-    Aut(Q4)-invariance, and oriented Q4 subcube averaging. All 9 compared theorems and all 363
-    proved statements use only the three standard Lean axioms (propext, Classical.choice,
-    Quot.sound) with zero sorry outside Challenge.lean and zero native_decide.
+    Standalone Lean 4.35.0 formalization proving the exact finite-n upper bound
+    HypercubeC6Turan.hypercube_c6_edge_density_exact (the single Palomar Comparator-checked
+    master theorem in Challenge.lean) on the edge density of C6-free subgraphs of the
+    n-dimensional hypercube Qn. For every n >= 4 and every C6-free subgraph G <= Qn,
+    edgeDensity G <= 36037459 / 100663296 + 236320301 / (1048576 * (n - 1)) +
+    1394529 / (1048576 * (n - 2)) + 393955 / (1048576 * (n - 3)). The asymptotic upper bound
+    pi_e(C6) <= 36037459 / 100663296 < 179 / 500 = 0.358 and eight explicit finite-n threshold
+    and asymptotic corollaries (including edgeDensity G <= 179 / 500 + 228 / (n - 3),
+    edgeDensity G < 36577 / 100000 for n >= 29347, edgeDensity G < 3649 / 10000 for
+    n >= 33047, and edgeDensity G < 179 / 500 for n >= 24000000000) follow immediately from
+    this master theorem and are also proved in HypercubeC6Turan/Main.lean. The proof combines
+    an exact dirty-Q2 zero-density pigeonhole lemma, a 4-cube flag-algebra integer Kronecker
+    SDP certificate checked by decide +kernel across 24 branch-and-bound shards,
+    Aut(Q4)-invariance, and oriented Q4 subcube averaging. The Comparator-checked master
+    theorem and all 363 proved statements in the solution use only the three standard Lean
+    axioms (propext, Classical.choice, Quot.sound) with zero sorry outside Challenge.lean and
+    zero native_decide.
   authors:
   - Toru Tanaka
   license: MIT
@@ -118,9 +122,11 @@ related_formalizations:
     module-system package was extracted and adapted for Palomar Comparator verification.
 status:
   scope: >-
-    Complete sorry-free Lean 4.35.0 formalization of all 9 compared theorems in Challenge.lean
-    and all 363 proved statements (136 theorems and 227 lemmas) across 40 solution and library
-    modules in HypercubeC6Turan/ using only standard axioms [propext, Classical.choice,
+    Complete sorry-free Lean 4.35.0 formalization of the single Comparator-checked master
+    theorem HypercubeC6Turan.hypercube_c6_edge_density_exact in Challenge.lean, together with
+    8 immediate finite-n threshold and asymptotic corollaries in HypercubeC6Turan/Main.lean
+    and 363 proved statements in total (136 theorems and 227 lemmas) across 40 solution and
+    library modules in HypercubeC6Turan/ using only standard axioms [propext, Classical.choice,
     Quot.sound]. Covers the dirty-Q2 zero-density lemma, bundled KroneckerSDP kernel soundness,
     pure-kernel verification of 12,339 Q2-to-Q3 Gram inequalities and 24 clean-Q4 branch-and-bound
     shards, Aut(Q4)-invariance, dirty-face slack lifting, oriented Q4 averaging, and explicit
@@ -131,10 +137,31 @@ status:
   - propext
   - Classical.choice
   - Quot.sound
+  main_results:
+  - declaration: HypercubeC6Turan.hypercube_c6_edge_density_exact
+    file: HypercubeC6Turan/Averaging.lean
+    sorry_count: 0
+    axioms:
+    - propext
+    - Classical.choice
+    - Quot.sound
+    comparator_config: comparator.json
 automation:
   methods:
   - method: agent
-    tool_setup: Lean 4.35.0 formalization and automated audits under human supervision.
+    tool_setup: >-
+      AI-assisted search and Q4 flag-algebra SDP / integer Kronecker certificate synthesis
+      using agentic LLM workflows under human supervision by Toru Tanaka.
+  - method: agent
+    tool_setup: >-
+      AI-assisted Lean 4.35.0 formalization, pure-kernel verification, and automated
+      statement-fidelity and preflight audits using agentic LLM workflows under human
+      supervision by Toru Tanaka.
+  notes: >-
+    Agentic LLM workflows were used for SDP certificate search and integer Kronecker synthesis
+    as well as Lean 4.35.0 formalization and automated auditing, all directed and supervised by
+    Toru Tanaka. Every proof obligation is mechanically verified by the Lean 4.35.0 kernel and
+    Palomar Comparator.
 review:
   status: agent-reviewed
   reviewers:
@@ -147,45 +174,11 @@ alignment:
     lean: HypercubeC6Turan.hypercube_c6_edge_density_exact
     module: Challenge
     status: proved
-    note: Proves edgeDensity G <= 36037459 / 100663296 + 236320301 / (1048576 * (n - 1)) + 1394529 / (1048576 * (n - 2)) + 393955 / (1048576 * (n - 3)) for every n >= 4 and C6-free subgraph G <= Qn.
-  - source: Exact-constant single-tail finite-n edge density bound
-    lean: HypercubeC6Turan.hypercube_c6_edge_density_le_exact_const
-    module: Challenge
-    status: proved
-    note: Proves edgeDensity G <= 36037459 / 100663296 + 228 / (n - 3) for every n >= 4 and C6-free subgraph G <= Qn.
-  - source: Clean finite-n edge density bound with leading constant 179/500
-    lean: HypercubeC6Turan.hypercube_c6_edge_density_le
-    module: Challenge
-    status: proved
-    note: Proves edgeDensity G <= 179 / 500 + 228 / (n - 3) for every n >= 4 and C6-free subgraph G <= Qn.
-  - source: Finite-n strict improvement over Baber (2012, 0.36577)
-    lean: HypercubeC6Turan.hypercube_c6_edge_density_lt_baber
-    module: Challenge
-    status: proved
-    note: Proves edgeDensity G < 36577 / 100000 for every n >= 29347 and C6-free subgraph G <= Qn.
-  - source: Finite-n strict improvement over 3649/10000
-    lean: HypercubeC6Turan.hypercube_c6_edge_density_lt_prior_lean
-    module: Challenge
-    status: proved
-    note: Proves edgeDensity G < 3649 / 10000 for every n >= 33047 and C6-free subgraph G <= Qn.
-  - source: Explicit finite-n strict bound below 179/500
-    lean: HypercubeC6Turan.hypercube_c6_edge_density_lt_strict
-    module: Challenge
-    status: proved
-    note: Proves edgeDensity G < 179 / 500 for every n >= 24000000000 and C6-free subgraph G <= Qn.
-  - source: Eventual strict finite-n bound below 179/500
-    lean: HypercubeC6Turan.hypercube_c6_eventually_lt
-    module: Challenge
-    status: proved
-    note: Proves the existence of N such that every C6-free subgraph G <= Qn with n >= N satisfies edgeDensity G < 179 / 500.
-  - source: Exact-constant epsilon-form asymptotic upper bound
-    lean: HypercubeC6Turan.hypercube_c6_asymptotic_exact_bound
-    module: Challenge
-    status: proved
-    note: Proves that for every epsilon > 0 there exists N such that every C6-free subgraph G <= Qn with n >= N satisfies edgeDensity G < 36037459 / 100663296 + epsilon.
-  - source: Epsilon-form asymptotic upper bound at 179/500
-    lean: HypercubeC6Turan.hypercube_c6_asymptotic_bound
-    module: Challenge
-    status: proved
-    note: Proves that for every epsilon > 0 there exists N such that every C6-free subgraph G <= Qn with n >= N satisfies edgeDensity G < 179 / 500 + epsilon.
+    note: >-
+      Single Comparator-checked master theorem proving edgeDensity G <= 36037459 / 100663296 +
+      236320301 / (1048576 * (n - 1)) + 1394529 / (1048576 * (n - 2)) +
+      393955 / (1048576 * (n - 3)) for every n >= 4 and every C6-free subgraph G <= Qn.
+      The asymptotic bound pi_e(C6) <= 36037459 / 100663296 < 179 / 500 and explicit finite-n
+      threshold corollaries follow immediately from this theorem and are also proved in
+      HypercubeC6Turan/Main.lean.
 acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).

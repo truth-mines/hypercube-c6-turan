@@ -8,7 +8,7 @@ public import Mathlib.Basic.Real.Basic
 /-!
 # Shared Core Definitions for the Hypercube `C₆` Edge Turán Density Bound
 
-Minimal Mathlib-only definitions referenced by the headline theorems in `Challenge.lean`.
+Minimal Mathlib-only definitions referenced by the master theorem in `Challenge.lean`.
 Keep imports and declarations byte-identical with `Challenge.lean`.
 -/
 

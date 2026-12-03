@@ -8,22 +8,14 @@ public import Mathlib.Basic.Real.Basic
 /-!
 # Upper Bound on the Hypercube `C₆` Edge Turán Density
 
-Standalone Lean 4.35.0 challenge statements for Palomar Comparator verification.
+Standalone Lean 4.35.0 challenge statement for Palomar Comparator verification.
 
 For the `n`-dimensional hypercube `Qₙ` (`hypercubeGraph n` on `QVert n := Fin n → Bool`),
 let `edgeDensity G = |E(G)| / (n · 2^{n-1})` denote the edge density of a `C₆`-free subgraph
-`G ≤ Qₙ`. This challenge states nine theorems establishing the finite-`n` and asymptotic upper
-bounds with leading constant `36037459 / 100663296 < 179 / 500 = 0.358`:
-
-1. `HypercubeC6Turan.hypercube_c6_edge_density_exact`
-2. `HypercubeC6Turan.hypercube_c6_edge_density_le_exact_const`
-3. `HypercubeC6Turan.hypercube_c6_edge_density_le`
-4. `HypercubeC6Turan.hypercube_c6_edge_density_lt_baber`
-5. `HypercubeC6Turan.hypercube_c6_edge_density_lt_prior_lean`
-6. `HypercubeC6Turan.hypercube_c6_edge_density_lt_strict`
-7. `HypercubeC6Turan.hypercube_c6_eventually_lt`
-8. `HypercubeC6Turan.hypercube_c6_asymptotic_exact_bound`
-9. `HypercubeC6Turan.hypercube_c6_asymptotic_bound`
+`G ≤ Qₙ`. This challenge states the exact finite-`n` master bound
+`HypercubeC6Turan.hypercube_c6_edge_density_exact` for every `n ≥ 4`, whose leading constant
+`36037459 / 100663296 < 179 / 500 = 0.358` immediately yields the asymptotic upper bound
+`π_e(C₆) ≤ 36037459 / 100663296 < 179 / 500`.
 -/
 
 set_option autoImplicit false
@@ -78,11 +70,11 @@ noncomputable def edgeCount {n : ℕ} (G : SimpleGraph (QVert n)) [DecidableRel 
 noncomputable def edgeDensity {n : ℕ} (G : SimpleGraph (QVert n)) [DecidableRel G.Adj] : ℝ :=
   (edgeCount G : ℝ) / ((n : ℝ) * (2 : ℝ) ^ (n - 1))
 
-section HeadlineTheorems
-
-/-- Exact three-term finite-`n` edge density bound for every `C₆`-free subgraph `G ≤ Qₙ` (`n ≥ 4`):
+/-- Exact finite-`n` edge density upper bound for every `C₆`-free subgraph `G ≤ Qₙ` (`n ≥ 4`):
 `edgeDensity G ≤ 36037459 / 100663296 + 236320301 / (1048576 * (n - 1))`
-`                 + 1394529 / (1048576 * (n - 2)) + 393955 / (1048576 * (n - 3))`. -/
+`                 + 1394529 / (1048576 * (n - 2)) + 393955 / (1048576 * (n - 3))`.
+The leading constant satisfies `36037459 / 100663296 < 179 / 500 = 0.358`, immediately implying
+the asymptotic bound `π_e(C₆) ≤ 36037459 / 100663296 < 179 / 500`. -/
 theorem hypercube_c6_edge_density_exact {n : ℕ} (hn : 4 ≤ n)
     {G : SimpleGraph (QVert n)} [DecidableRel G.Adj] (hG : IsC6Free G) :
     edgeDensity G ≤
@@ -91,65 +83,5 @@ theorem hypercube_c6_edge_density_exact {n : ℕ} (hn : 4 ≤ n)
       (1394529 : ℝ) / (1048576 * ((n : ℝ) - 2)) +
       (393955 : ℝ) / (1048576 * ((n : ℝ) - 3)) := by
   sorry
-
-/-- Exact-constant finite-`n` upper bound: for every `n ≥ 4` and every `C₆`-free subgraph
-`G ≤ Qₙ`, `edgeDensity G ≤ 36037459 / 100663296 + 228 / (n - 3)`. -/
-theorem hypercube_c6_edge_density_le_exact_const {n : ℕ} (hn : 4 ≤ n)
-    {G : SimpleGraph (QVert n)} [DecidableRel G.Adj] (hG : IsC6Free G) :
-    edgeDensity G ≤ (36037459 : ℝ) / 100663296 + 228 / ((n : ℝ) - 3) := by
-  sorry
-
-/-- Clean finite-`n` upper bound: for every `n ≥ 4` and every `C₆`-free subgraph `G ≤ Qₙ`,
-`edgeDensity G ≤ 179 / 500 + 228 / (n - 3)`. -/
-theorem hypercube_c6_edge_density_le {n : ℕ} (hn : 4 ≤ n)
-    {G : SimpleGraph (QVert n)} [DecidableRel G.Adj] (hG : IsC6Free G) :
-    edgeDensity G ≤ (179 : ℝ) / 500 + 228 / ((n : ℝ) - 3) := by
-  sorry
-
-/-- Finite-`n` strict improvement over Baber (2012, `arXiv:1201.3587`, Theorem 4.1, `0.36577`):
-every `C₆`-free subgraph of `Qₙ` with `n ≥ 29347` has edge density strictly below `36577 / 100000`. -/
-theorem hypercube_c6_edge_density_lt_baber {n : ℕ} (hn : 29347 ≤ n)
-    {G : SimpleGraph (QVert n)} [DecidableRel G.Adj] (hG : IsC6Free G) :
-    edgeDensity G < (36577 : ℝ) / 100000 := by
-  sorry
-
-/-- Finite-`n` strict improvement over `3649 / 10000 = 0.3649`: every `C₆`-free subgraph of `Qₙ`
-with `n ≥ 33047` has edge density strictly below `3649 / 10000`. -/
-theorem hypercube_c6_edge_density_lt_prior_lean {n : ℕ} (hn : 33047 ≤ n)
-    {G : SimpleGraph (QVert n)} [DecidableRel G.Adj] (hG : IsC6Free G) :
-    edgeDensity G < (3649 : ℝ) / 10000 := by
-  sorry
-
-/-- Strict finite-`n` bound below `179 / 500 = 0.358`: because `36037459 / 100663296 < 179 / 500`,
-every `C₆`-free subgraph of `Qₙ` with `n ≥ 24000000000` has edge density strictly less than
-`179 / 500`. -/
-theorem hypercube_c6_edge_density_lt_strict {n : ℕ} (hn : 24000000000 ≤ n)
-    {G : SimpleGraph (QVert n)} [DecidableRel G.Adj] (hG : IsC6Free G) :
-    edgeDensity G < (179 : ℝ) / 500 := by
-  sorry
-
-/-- Eventual strict finite-`n` upper bound `edgeDensity G < 179 / 500 = 0.358`
-(for all `n ≥ 24000000000`). -/
-theorem hypercube_c6_eventually_lt :
-    ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
-      ∀ (G : SimpleGraph (QVert n)) [DecidableRel G.Adj], IsC6Free G →
-        edgeDensity G < (179 : ℝ) / 500 := by
-  sorry
-
-/-- Exact-constant `ε`-form asymptotic upper bound `π_e(C₆) ≤ 36037459 / 100663296 < 179 / 500`. -/
-theorem hypercube_c6_asymptotic_exact_bound :
-    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
-      ∀ (G : SimpleGraph (QVert n)) [DecidableRel G.Adj], IsC6Free G →
-        edgeDensity G < (36037459 : ℝ) / 100663296 + ε := by
-  sorry
-
-/-- Standard `ε`-form asymptotic upper bound `π_e(C₆) ≤ 179 / 500 = 0.358`. -/
-theorem hypercube_c6_asymptotic_bound :
-    ∀ ε : ℝ, 0 < ε → ∃ N : ℕ, ∀ n : ℕ, N ≤ n →
-      ∀ (G : SimpleGraph (QVert n)) [DecidableRel G.Adj], IsC6Free G →
-        edgeDensity G < (179 : ℝ) / 500 + ε := by
-  sorry
-
-end HeadlineTheorems
 
 end HypercubeC6Turan

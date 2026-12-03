@@ -2,15 +2,7 @@
   "challenge_module": "Challenge",
   "solution_module": "Solution",
   "theorem_names": [
-    "HypercubeC6Turan.hypercube_c6_edge_density_exact",
-    "HypercubeC6Turan.hypercube_c6_edge_density_le_exact_const",
-    "HypercubeC6Turan.hypercube_c6_edge_density_le",
-    "HypercubeC6Turan.hypercube_c6_edge_density_lt_baber",
-    "HypercubeC6Turan.hypercube_c6_edge_density_lt_prior_lean",
-    "HypercubeC6Turan.hypercube_c6_edge_density_lt_strict",
-    "HypercubeC6Turan.hypercube_c6_eventually_lt",
-    "HypercubeC6Turan.hypercube_c6_asymptotic_exact_bound",
-    "HypercubeC6Turan.hypercube_c6_asymptotic_bound"
+    "HypercubeC6Turan.hypercube_c6_edge_density_exact"
   ],
   "definition_names": [],
   "permitted_axioms": [
