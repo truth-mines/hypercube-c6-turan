@@ -17,10 +17,10 @@ project:
     proved statements use only the three standard Lean axioms (propext, Classical.choice,
     Quot.sound) with zero sorry outside Challenge.lean and zero native_decide.
   authors:
-  - tomato414941
+  - Toru Tanaka
   license: MIT
   responsible_maintainers:
-  - tomato414941
+  - Toru Tanaka
 classification:
   arxiv:
   - math.CO
