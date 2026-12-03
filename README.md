@@ -84,7 +84,7 @@ Build the challenge and solution targets with Lean 4.35.0 and run Palomar Compar
 ```bash
 lake exe cache get
 lake build Challenge Solution
-lake comparator --inadvisably-no-sandbox --config comparator.json
+lake comparator --paranoid --config comparator.json
 ```
 
 Read [PROOF.md](PROOF.md) for the mathematical exposition behind each module.
