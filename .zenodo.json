@@ -1,0 +1,69 @@
+{
+  "title": "Upper Bound on the Hypercube C6 Edge Turán Density (Lean 4)",
+  "description": "Standalone Lean 4.35.0 formalization proving finite-n and asymptotic upper bounds on the edge Turán density of the 6-cycle C6 in the n-dimensional hypercube Qn. Proves edgeDensity G <= 36037459 / 100663296 + 236320301 / (1048576 * (n - 1)) + 1394529 / (1048576 * (n - 2)) + 393955 / (1048576 * (n - 3)) <= 179 / 500 + 228 / (n - 3) for every n >= 4 and every C6-free subgraph G <= Qn, yielding pi_e(C6) <= 36037459 / 100663296 < 179 / 500 = 0.358. Strictly improves both Baber (2012, 0.36577) for n >= 29347 and the prior Lean 4 formalization (0.3649) for n >= 33047. Verified inside the Lean 4 kernel using only the three standard axioms (propext, Classical.choice, Quot.sound) with zero sorry outside Challenge.lean and zero native_decide.",
+  "upload_type": "software",
+  "license": "MIT",
+  "creators": [
+    {
+      "name": "tomato414941"
+    }
+  ],
+  "keywords": [
+    "Lean 4",
+    "formal verification",
+    "extremal combinatorics",
+    "hypercube",
+    "Turán density",
+    "six-cycle",
+    "flag algebras",
+    "semidefinite programming",
+    "Kronecker substitution"
+  ],
+  "related_identifiers": [
+    {
+      "identifier": "10.1002/jgt.3190160311",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1023/a:1022472513494",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1002/jgt.3190170405",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/1201.3587",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.48550/arXiv.1201.3587",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "10.1016/j.ejc.2013.06.003",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://arxiv.org/abs/2608.12237",
+      "relation": "cites",
+      "scheme": "url"
+    },
+    {
+      "identifier": "10.48550/arXiv.2608.12237",
+      "relation": "cites",
+      "scheme": "doi"
+    },
+    {
+      "identifier": "https://github.com/nil-commits/hypercube-c6-turan-lean4",
+      "relation": "cites",
+      "scheme": "url"
+    }
+  ]
+}

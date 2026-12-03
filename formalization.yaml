@@ -1,0 +1,191 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: v0.4
+project:
+  name: Upper Bound on the Hypercube C6 Edge Turán Density
+  description: >-
+    Standalone Lean 4.35.0 formalization proving finite-n and asymptotic upper bounds on the
+    edge Turán density of the 6-cycle C6 in the n-dimensional hypercube Qn. For every n >= 4
+    and every C6-free subgraph G <= Qn, edgeDensity G <= 36037459 / 100663296 +
+    236320301 / (1048576 * (n - 1)) + 1394529 / (1048576 * (n - 2)) +
+    393955 / (1048576 * (n - 3)) <= 179 / 500 + 228 / (n - 3). In particular,
+    edgeDensity G < 36577 / 100000 for all n >= 29347, edgeDensity G < 3649 / 10000 for all
+    n >= 33047, edgeDensity G < 179 / 500 for all n >= 24000000000, and the asymptotic C6 edge
+    Turán density satisfies pi_e(C6) <= 36037459 / 100663296 < 179 / 500 = 0.358. The proof
+    combines an exact dirty-Q2 zero-density pigeonhole lemma, a 4-cube flag-algebra integer
+    Kronecker SDP certificate checked by decide +kernel across 24 branch-and-bound shards,
+    Aut(Q4)-invariance, and oriented Q4 subcube averaging. All 9 compared theorems and all 363
+    proved statements use only the three standard Lean axioms (propext, Classical.choice,
+    Quot.sound) with zero sorry outside Challenge.lean and zero native_decide.
+  authors:
+  - tomato414941
+  license: MIT
+  responsible_maintainers:
+  - tomato414941
+classification:
+  arxiv:
+  - math.CO
+  msc2020:
+  - 05C35
+  - 05C38
+  - 05D99
+  - 90C22
+sources:
+- title: >-
+    Upper bound 36037459 / 100663296 < 179 / 500 on the hypercube C6 edge Turán density
+  type: original-proof
+  relationship: other
+  note: >-
+    Self-contained Lean 4.35.0 formalization of finite-n and asymptotic upper bounds on
+    ex(Qn, C6) / (n * 2^(n - 1)). Prior-art checks on 2026-12-02 across arXiv, OpenAlex,
+    GitHub, Palomar, and LeftToSolve identified Baber (2012, 0.36577) and
+    nil-commits/hypercube-c6-turan-lean4 (Nov 2026, 0.3649) as prior upper bounds; no tighter
+    upper bound was found in searched indexed sources as of 2026-12-02.
+- title: Subgraphs of a hypercube containing no small even cycles
+  authors:
+  - Fan R. K. Chung
+  id: https://doi.org/10.1002/jgt.3190160311
+  type: paper
+  location: Journal of Graph Theory, Vol. 16 (1992), pp. 273-286
+  relationship: background
+  note: >-
+    Disproves Erdős's qualitative question ex(Qn, C6) = o(e(Qn)) by proving pi_e(C6) >= 1/4
+    and establishes the classical upper bound pi_e(C6) <= sqrt(2) - 1.
+- title: Highly Symmetric Subgraphs of Hypercubes
+  authors:
+  - A. E. Brouwer
+  - I. J. Dejter
+  - C. Thomassen
+  id: https://doi.org/10.1023/a:1022472513494
+  type: paper
+  location: Journal of Algebraic Combinatorics, Vol. 2 (1993), pp. 25-29
+  relationship: background
+  note: >-
+    Constructs a 4-coloring of the edges of Qn with no monochromatic C6, yielding C6-free
+    subgraphs of edge density 1/4.
+- title: Hexagon-free subgraphs of hypercubes
+  authors:
+  - Marston Conder
+  id: https://doi.org/10.1002/jgt.3190170405
+  type: paper
+  location: Journal of Graph Theory, Vol. 17 (1993), pp. 477-479
+  relationship: background
+  note: >-
+    Constructs a 3-coloring of E(Qn) with no monochromatic C6, proving pi_e(C6) >= 1/3 for
+    all n >= 3.
+- title: Turán densities of hypercubes
+  authors:
+  - Rahil Baber
+  id: https://arxiv.org/abs/1201.3587
+  type: paper
+  location: arXiv:1201.3587 (2012), Theorem 4.1
+  relationship: background
+  note: >-
+    Proves the preprint upper bound pi_e(C6) <= 0.36577 via hypercube flag algebras on Q4.
+- title: Upper bounds on the size of 4- and 6-cycle-free subgraphs of the hypercube
+  authors:
+  - József Balogh
+  - Ping Hu
+  - Bernard Lidický
+  - Hong Liu
+  id: https://doi.org/10.1016/j.ejc.2013.06.003
+  type: paper
+  location: European Journal of Combinatorics, Vol. 35 (2014), pp. 75-85
+  relationship: background
+  note: >-
+    Proves pi_e(C6) <= 0.3755 using flag algebras on the 3-dimensional hypercube Q3.
+- title: On the Turán Density of C_10 in the Hypercube
+  authors:
+  - Marko Pejić
+  id: https://arxiv.org/abs/2608.12237
+  type: paper
+  location: arXiv:2608.12237 (2026)
+  relationship: background
+  note: >-
+    Cites Baber (2012, 0.36577) as the standing preprint upper bound on the hypercube C6 edge
+    Turán density.
+related_formalizations:
+- id: https://github.com/nil-commits/hypercube-c6-turan-lean4
+  relationship: independent
+  note: >-
+    Prior Lean 4 (v4.33.1) formalization (Nov 2026) proving ex(Qn, C6) <=
+    (3649/10000 + o(1)) * n * 2^(n - 1). This repository proves a strictly sharper bound
+    36037459 / 100663296 < 179 / 500 = 0.358 via an independent Q4 Kronecker SDP certificate.
+- id: https://github.com/tomato414941/truth-mines/tree/8f2f695d2c5503e36113bd5a21274e0b3bfe324a/TruthMines/HypercubeC6Turan
+  relationship: adapts
+  note: >-
+    Initial Lean 4.33.1 formalization in the truth-mines repository (snapshot
+    8f2f695d2c5503e36113bd5a21274e0b3bfe324a) from which this standalone Lean 4.35.0
+    module-system package was extracted and adapted for Palomar Comparator verification.
+status:
+  scope: >-
+    Complete sorry-free Lean 4.35.0 formalization of all 9 compared theorems in Challenge.lean
+    and all 363 proved statements (136 theorems and 227 lemmas) across 40 solution and library
+    modules in HypercubeC6Turan/ using only standard axioms [propext, Classical.choice,
+    Quot.sound]. Covers the dirty-Q2 zero-density lemma, bundled KroneckerSDP kernel soundness,
+    pure-kernel verification of 12,339 Q2-to-Q3 Gram inequalities and 24 clean-Q4 branch-and-bound
+    shards, Aut(Q4)-invariance, dirty-face slack lifting, oriented Q4 averaging, and explicit
+    finite-n and asymptotic density bounds.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+  - propext
+  - Classical.choice
+  - Quot.sound
+automation:
+  methods:
+  - method: agent
+    tool_setup: Lean 4.35.0 formalization and automated audits under human supervision.
+review:
+  status: agent-reviewed
+  reviewers:
+  - Automated statement fidelity, axiom, and Palomar Comparator verification
+  notes: No independent human peer review has been performed yet.
+alignment:
+  namespace: HypercubeC6Turan
+  statements:
+  - source: Exact three-term finite-n edge density bound
+    lean: HypercubeC6Turan.hypercube_c6_edge_density_exact
+    module: Challenge
+    status: proved
+    note: Proves edgeDensity G <= 36037459 / 100663296 + 236320301 / (1048576 * (n - 1)) + 1394529 / (1048576 * (n - 2)) + 393955 / (1048576 * (n - 3)) for every n >= 4 and C6-free subgraph G <= Qn.
+  - source: Exact-constant single-tail finite-n edge density bound
+    lean: HypercubeC6Turan.hypercube_c6_edge_density_le_exact_const
+    module: Challenge
+    status: proved
+    note: Proves edgeDensity G <= 36037459 / 100663296 + 228 / (n - 3) for every n >= 4 and C6-free subgraph G <= Qn.
+  - source: Clean finite-n edge density bound with leading constant 179/500
+    lean: HypercubeC6Turan.hypercube_c6_edge_density_le
+    module: Challenge
+    status: proved
+    note: Proves edgeDensity G <= 179 / 500 + 228 / (n - 3) for every n >= 4 and C6-free subgraph G <= Qn.
+  - source: Finite-n strict improvement over Baber (2012, 0.36577)
+    lean: HypercubeC6Turan.hypercube_c6_edge_density_lt_baber
+    module: Challenge
+    status: proved
+    note: Proves edgeDensity G < 36577 / 100000 for every n >= 29347 and C6-free subgraph G <= Qn.
+  - source: Finite-n strict improvement over 3649/10000
+    lean: HypercubeC6Turan.hypercube_c6_edge_density_lt_prior_lean
+    module: Challenge
+    status: proved
+    note: Proves edgeDensity G < 3649 / 10000 for every n >= 33047 and C6-free subgraph G <= Qn.
+  - source: Explicit finite-n strict bound below 179/500
+    lean: HypercubeC6Turan.hypercube_c6_edge_density_lt_strict
+    module: Challenge
+    status: proved
+    note: Proves edgeDensity G < 179 / 500 for every n >= 24000000000 and C6-free subgraph G <= Qn.
+  - source: Eventual strict finite-n bound below 179/500
+    lean: HypercubeC6Turan.hypercube_c6_eventually_lt
+    module: Challenge
+    status: proved
+    note: Proves the existence of N such that every C6-free subgraph G <= Qn with n >= N satisfies edgeDensity G < 179 / 500.
+  - source: Exact-constant epsilon-form asymptotic upper bound
+    lean: HypercubeC6Turan.hypercube_c6_asymptotic_exact_bound
+    module: Challenge
+    status: proved
+    note: Proves that for every epsilon > 0 there exists N such that every C6-free subgraph G <= Qn with n >= N satisfies edgeDensity G < 36037459 / 100663296 + epsilon.
+  - source: Epsilon-form asymptotic upper bound at 179/500
+    lean: HypercubeC6Turan.hypercube_c6_asymptotic_bound
+    module: Challenge
+    status: proved
+    note: Proves that for every epsilon > 0 there exists N such that every C6-free subgraph G <= Qn with n >= N satisfies edgeDensity G < 179 / 500 + epsilon.
+acknowledgements: Mathlib and the Lean 4 toolchain (Lean, Lake, Comparator).
